@@ -167,8 +167,9 @@ writes nothing.
 
 - Node 22 from NodeSource, as for Sluice (Ubuntu's apt Node is 18). `deploy.sh` writes the
   absolute node path into the cron line, so cron's minimal PATH does not matter.
-- The whole-year PDFs appear in late December (24 December 2025 for 2026). December runs fail at
-  1 January with HTTP 404 and retry nightly until then. Expected; do not "fix" it.
+- The whole-year PDFs appear in late December (24 December 2025 for 2026). Any run whose window
+  reaches 1 January (from early November) fails there with HTTP 404 and retries nightly until
+  then, about a month of nightly FAILED runs (seen from 24 November 2026). Expected; do not "fix" it.
 - Al-Manar's page showed Maghrib 18:48 on 25 September 2026 while the PDF says 18:50 (the PDF's
   trend is the smooth one). The page and the PDFs are not the same data; the PDFs are used.
 - `.gitattributes` forces LF so `deploy.sh` runs on Linux when committed from Windows.

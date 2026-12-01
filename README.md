@@ -93,8 +93,9 @@ something structural is wrong, and the run refuses to guess rather than invent a
 The schedule lives in `state.json` as a single instant. Cron checks it every hour, and a check
 that finds nothing due exits silently, so the schedule survives reboots and redeploys.
 
-**Expect a December pause.** A run in December whose window reaches January finds the new
-year's calendars missing until Al-Manar publishes them (24 December last time). It syncs
+**Expect a year-end pause.** Any run whose 60-day window reaches January (from early November
+on; in 2026 it began with the 24 November run) finds the new year's calendars missing until
+Al-Manar publishes them (24 December last time). It syncs
 everything up to 31 December, stops at 1 January with "not published yet", and retries every
 midnight until they appear. Nothing needs doing.
 
@@ -267,7 +268,7 @@ Removing one makes the next run delete its future events.
 | `invalid_grant` | The refresh token was revoked, or the consent screen is in *Testing*. Run `npm run auth` again and update `GOOGLE_REFRESH_TOKEN`. |
 | "Google Calendar API is not enabled" | Step 1.1 of the setup. |
 | "calendar ... was not found" | The Prayer Times calendar was deleted. Remove `GOOGLE_CALENDAR_ID` from `.env` and run `npm run auth` to create a new one. |
-| "not published yet (HTTP 404)" in December | Expected, see *Expect a December pause*. |
+| "not published yet (HTTP 404)" from late November | Expected, see *Expect a year-end pause*. |
 | "The layout may have changed" | Al-Manar changed the PDF format. The reader refuses to guess. Look at the PDF, adjust `src/core/calendar.ts`, and add the file to `fixtures/` with a test. |
 | "refusing to guess" | Many values of one prayer looked wrong in one run. Check `npm run times` against the PDF. |
 | No phone notifications | The calendar is not enabled in the Google Calendar app, or its notifications are off. |
